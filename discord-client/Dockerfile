@@ -9,19 +9,6 @@ RUN apk add --no-cache git protobuf protobuf-dev ca-certificates tzdata
 RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@latest && \
     go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 
-# Pre-download common Go dependencies for better caching
-# This layer only rebuilds when we add new dependencies
-RUN --mount=type=cache,target=/go/pkg/mod \
-    mkdir -p /tmp/warmup && cd /tmp/warmup && \
-    go mod init warmup && \
-    go get -d github.com/bwmarrin/discordgo@latest \
-           github.com/lib/pq@latest \
-           github.com/golang-migrate/migrate/v4@latest \
-           github.com/nats-io/nats.go@latest \
-           google.golang.org/grpc@latest \
-           google.golang.org/protobuf@latest && \
-    rm -rf /tmp/warmup
-
 # Ensure Go bin directory is in PATH
 ENV PATH="/go/bin:${PATH}"
 
