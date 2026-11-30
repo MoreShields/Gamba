@@ -69,7 +69,7 @@ Ensures transactional consistency across database and events:
 
 | Component | Discord Client | LoL Tracker |
 |-----------|---------------|-------------|
-| **Language** | Go 1.24 | Python 3.13 |
+| **Language** | Go 1.27 | Python 3.13 |
 | **Database** | PostgreSQL (pgx) | PostgreSQL (SQLAlchemy) |
 | **Messaging** | NATS JetStream | NATS JetStream |
 | **External API** | Discord API (discordgo) | Riot Games API (httpx) |
