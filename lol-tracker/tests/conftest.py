@@ -36,7 +36,8 @@ from lol_tracker.proto.services import summoner_service_pb2
 @pytest.fixture(scope="session")
 def postgres_container():
     """Create a PostgreSQL container for testing."""
-    container = PostgresContainer("postgres:14-alpine")
+    # Sync driver must match the one in requirements.txt
+    container = PostgresContainer("postgres:14-alpine", driver="psycopg")
     container.start()
     yield container
     container.stop()
@@ -45,9 +46,9 @@ def postgres_container():
 @pytest.fixture
 def test_config(postgres_container):
     """Create test configuration."""
-    # Convert psycopg2 URL to asyncpg
+    # Convert psycopg URL to asyncpg
     sync_url = postgres_container.get_connection_url()
-    database_url = sync_url.replace("postgresql+psycopg2", "postgresql+asyncpg")
+    database_url = sync_url.replace("postgresql+psycopg://", "postgresql+asyncpg://", 1)
     
     # Set environment for Config.from_env()
     os.environ["DATABASE_URL"] = database_url
