@@ -1,6 +1,6 @@
 module gambler/discord-client
 
-go 1.24.4
+go 1.27.4
 
 require (
 	github.com/bwmarrin/discordgo v0.29.0
