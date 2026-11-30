@@ -39,9 +39,9 @@ def get_database_url() -> str:
     # but Alembic needs the synchronous driver, so we need to fix the scheme
     database_url = app_config.get_database_url()
     
-    # Replace asyncpg with regular postgresql driver for Alembic
+    # Use psycopg (v3) for Alembic. Name the driver: the default for "postgresql://" depends on the SQLAlchemy version.
     if database_url.startswith("postgresql+asyncpg://"):
-        database_url = database_url.replace("postgresql+asyncpg://", "postgresql://", 1)
+        database_url = database_url.replace("postgresql+asyncpg://", "postgresql+psycopg://", 1)
     
     return database_url
 
