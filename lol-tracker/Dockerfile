@@ -27,7 +27,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     grpcio \
     grpcio-tools \
     protobuf \
-    psycopg2 \
+    "psycopg[binary]" \
     sqlalchemy \
     alembic \
     nats-py \
